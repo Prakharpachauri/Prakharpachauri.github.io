@@ -1,6 +1,6 @@
 <div align="center">
   <!-- Composite LinkedIn-Style Banner & Avatar -->
-  <img src="./image_use_3.jpg" alt="Prakhar Pachauri Banner" width="100%" />
+
 
   # Prakhar Pachauri
   **`@Prakharpachauri` • Software Engineering Intern • B.Tech CSE @ GLA University**
