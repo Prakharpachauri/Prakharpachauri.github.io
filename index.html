@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prakhar Pachauri — Full-Stack Developer & Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #f6f4ef;
+      --bg-card: #ffffff;
+      --bg-tint: #dfe7f2;
+      --bg-tint-light: #e9eff8;
+      --ink-navy: #1d2d44;
+      --ink-slate: #3e526d;
+      --periwinkle: #7c98c2;
+      --periwinkle-dark: #54719e;
+      --periwinkle-light: #b6c8e4;
+      --border-pixel: #1d2d44;
+      --shadow-pixel: 4px 4px 0px #1d2d44;
+      --shadow-pixel-sm: 2px 2px 0px #1d2d44;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(var(--periwinkle-light) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink-navy);
+      font-family: 'Space Mono', monospace;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Pixel Typography */
+    .font-pixel {
+      font-family: 'Silkscreen', cursive;
+      letter-spacing: -0.02em;
+    }
+
+    .font-vt {
+      font-family: 'VT323', monospace;
+      font-size: 1.25rem;
+    }
+
+    /* Pixel Borders & Cards */
+    .pixel-box {
+      background: var(--bg-card);
+      border: 2px solid var(--border-pixel);
+      box-shadow: var(--shadow-pixel);
+    }
+
+    .pixel-box-sm {
+      background: var(--bg-card);
+      border: 2px solid var(--border-pixel);
+      box-shadow: var(--shadow-pixel-sm);
+    }
+
+    .pixel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-tint);
+      border: 2px solid var(--border-pixel);
+      padding: 3px 10px;
+      font-family: 'Silkscreen', cursive;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      box-shadow: 2px 2px 0px var(--border-pixel);
+    }
+
+    .pixel-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Silkscreen', cursive;
+      font-size: 0.8rem;
+      padding: 10px 18px;
+      border: 2px solid var(--border-pixel);
+      background: var(--bg-card);
+      color: var(--ink-navy);
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-pixel-sm);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+    }
+
+    .pixel-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--border-pixel);
+      background: var(--bg-tint-light);
+    }
+
+    .pixel-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px var(--border-pixel);
+    }
+
+    .pixel-btn.primary {
+      background: var(--ink-navy);
+      color: var(--bg-cream);
+    }
+
+    .pixel-btn.primary:hover {
+      background: var(--periwinkle-dark);
+      color: #ffffff;
+    }
+
+    /* Top Retro OS Navbar */
+    header.top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-cream);
+      border-bottom: 2px solid var(--border-pixel);
+      padding: 10px 24px;
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-tag {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink-navy);
+      font-family: 'Silkscreen', cursive;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-navy);
+      font-family: 'Silkscreen', cursive;
+      font-size: 0.78rem;
+      padding: 4px 8px;
+      border: 2px solid transparent;
+    }
+
+    .nav-links a:hover {
+      background: var(--bg-tint);
+      border: 2px solid var(--border-pixel);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 44px 0 24px;
+      display: grid;
+      grid-template-columns: 74px 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Left Vertical Retro Rail */
+    .side-rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .rail-card {
+      width: 68px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-pixel);
+      box-shadow: var(--shadow-pixel-sm);
+      padding: 10px 6px;
+      text-align: center;
+      font-family: 'Silkscreen', cursive;
+      font-size: 0.65rem;
+    }
+
+    .rail-socials {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 68px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-pixel);
+      box-shadow: var(--shadow-pixel-sm);
+      padding: 12px 0;
+      align-items: center;
+    }
+
+    .rail-socials a {
+      color: var(--ink-navy);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border: 2px solid transparent;
+    }
+
+    .rail-socials a:hover {
+      background: var(--bg-tint);
+      border-color: var(--border-pixel);
+    }
+
+    /* Hero Copy */
+    .hero-copy h1 {
+      font-family: 'Silkscreen', cursive;
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+      line-height: 1.08;
+      color: var(--ink-navy);
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .hero-copy p {
+      font-size: 0.94rem;
+      color: var(--ink-slate);
+      max-width: 480px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    /* Hero Right Pixel Garden & Computer Scene */
+    .hero-art {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 350px;
+    }
+
+    .status-widget {
+      align-self: flex-end;
+      background: var(--bg-card);
+      border: 2px solid var(--border-pixel);
+      box-shadow: var(--shadow-pixel-sm);
+      padding: 8px 12px;
+      font-family: 'Silkscreen', cursive;
+      font-size: 0.66rem;
+      margin-top: 8px;
+    }
+
+    .loading-bar {
+      display: flex;
+      gap: 3px;
+      margin-top: 5px;
+    }
+
+    .loading-bar span {
+      display: inline-block;
+      width: 9px;
+      height: 10px;
+      background: var(--periwinkle);
+      border: 1px solid var(--ink-navy);
+    }
+
+    .loading-bar span.empty {
+      background: var(--bg-cream);
+    }
+
+    /* Pixel Meadow Divider */
+    .meadow-strip {
+      width: 100%;
+      margin-top: 10px;
+      border-bottom: 2px solid var(--ink-navy);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0 12px;
+    }
+
+    /* Now Playing Ticker Bar */
+    .ticker-bar {
+      background: var(--bg-tint);
+      border-top: 2px solid var(--border-pixel);
+      border-bottom: 2px solid var(--border-pixel);
+      padding: 10px 24px;
+      margin: 0 0 48px;
+    }
+
+    .ticker-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: 'Silkscreen', cursive;
+      font-size: 0.74rem;
+    }
+
+    .cassette-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-pixel);
+      padding: 3px 10px;
+    }
+
+    /* Section Layout */
+    section.block {
+      padding: 36px 0;
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-family: 'Silkscreen', cursive;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      line-height: 1.2;
+      margin-top: 10px;
+    }
+
+    /* About / Pillars Grid (Inspired by "We Grow Ideas Into Digital Experiences") */
+    .about-split {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-pixel);
+      box-shadow: var(--shadow-pixel-sm);
+      padding: 18px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pillar-icon-box {
+      width: 68px;
+      height: 68px;
+      background: var(--bg-tint-light);
+      border: 2px solid var(--border-pixel);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .pillar-card h3 {
+      font-family: 'Silkscreen', cursive;
+      font-size: 0.76rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.75rem;
+      color: var(--ink-slate);
+      line-height: 1.45;
+    }
+
+    /* Window Chrome Header (Inspired by "Services" window bar) */
+    .window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed var(--periwinkle);
+    }
+
+    .window-controls {
+      display: flex;
+      gap: 4px;
+    }
+
+    .win-btn {
+      width: 22px;
+      height: 22px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-pixel);
+      font-family: 'Silkscreen', cursive;
+      font-size: 0.7rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    /* Skills / Tech Stack Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-pixel);
+      box-shadow: var(--shadow-pixel);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .skill-card h3 {
+      font-family: 'Silkscreen', cursive;
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+    }
+
+    .tag-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-tag {
+      font-family: 'Silkscreen', cursive;
+      font-size: 0.62rem;
+      padding: 2px 7px;
+      background: var(--bg-tint-light);
+      border: 1.5px solid var(--border-pixel);
+    }
+
+    /* Selected Work / Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-pixel);
+      box-shadow: var(--shadow-pixel);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .project-screen {
+      height: 165px;
+      border: 2px solid var(--border-pixel);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .project-screen.day {
+      background: linear-gradient(180deg, #cfe0f5 0%, #eef4fc 100%);
+    }
+
+    .project-screen.night {
+      background: linear-gradient(180deg, #1b2b44 0%, #37537d 100%);
+      color: #ffffff;
+    }
+
+    .project-screen.mint {
+      background: linear-gradient(180deg, #dce8f2 0%, #f7f5ef 100%);
+    }
+
+    .project-meta-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .project-card h3 {
+      font-family: 'Silkscreen', cursive;
+      font-size: 0.88rem;
+    }
+
+    .project-sub {
+      font-family: 'Silkscreen', cursive;
+      font-size: 0.64rem;
+      color: var(--periwinkle-dark);
+      margin-bottom: 6px;
+    }
+
+    .project-desc {
+      font-size: 0.78rem;
+      color: var(--ink-slate);
+      margin-bottom: 10px;
+    }
+
+    /* Experience & Education Logs ("Kind Words" / Experience Cards) */
+    .logs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .log-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-pixel);
+      box-shadow: var(--shadow-pixel);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .log-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-pixel {
+      width: 48px;
+      height: 48px;
+      background: var(--bg-tint);
+      border: 2px solid var(--border-pixel);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Contact Section ("Let's Build Something Beautiful Together" + Interactive Form) */
+    .contact-banner {
+      background: linear-gradient(180deg, #d7e3f4 0%, #c6d7ee 100%);
+      border-top: 2px solid var(--border-pixel);
+      border-bottom: 2px solid var(--border-pixel);
+      padding: 48px 24px;
+      margin-top: 36px;
+    }
+
+    .contact-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .contact-form-box {
+      background: var(--bg-cream);
+      border: 2px solid var(--border-pixel);
+      box-shadow: 6px 6px 0px var(--border-pixel);
+      padding: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: 'Silkscreen', cursive;
+      font-size: 0.72rem;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      background: #ffffff;
+      border: 2px solid var(--border-pixel);
+      color: var(--ink-navy);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      background: #f0f5fc;
+      box-shadow: 3px 3px 0px var(--periwinkle-dark);
+    }
+
+    .contact-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-cream);
+      padding: 28px 24px;
+      border-top: 2px solid var(--border-pixel);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.78rem;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink-navy);
+      color: var(--bg-cream);
+      border: 2px solid var(--border-pixel);
+      box-shadow: var(--shadow-pixel);
+      padding: 12px 18px;
+      font-family: 'Silkscreen', cursive;
+      font-size: 0.75rem;
+      display: none;
+      z-index: 100;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .side-rail {
+        flex-direction: row;
+        justify-content: flex-start;
+      }
+      .rail-socials {
+        flex-direction: row;
+        width: auto;
+        padding: 6px 12px;
+      }
+      .about-split,
+      .contact-inner {
+        grid-template-columns: 1fr;
+      }
+      .pillars-grid,
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .projects-grid,
+      .logs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .pillars-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Retro Navigation -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand-tag">
+        <!-- Pixel Heart SVG -->
+        <svg width="20" height="18" viewBox="0 0 16 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 0H6V2H8V0H12V2H14V6H12V8H10V10H8V12H6V10H4V8H2V6H0V2H2V0Z" fill="#7c98c2"/>
+          <path d="M2 2H4V4H2V2Z" fill="#ffffff"/>
+        </svg>
+        PRAKHAR.DEV
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#skills">STACK</a></li>
+        <li><a href="#work">PROJECTS</a></li>
+        <li><a href="#journey">EXPERIENCE</a></li>
+        <li><a href="#contact" class="pixel-btn primary" style="padding: 5px 12px; font-size: 0.72rem;">CONTACT ✉</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="top" class="container">
+    <section class="hero">
+      <!-- Left Retro Sidebar Rail -->
+      <aside class="side-rail" aria-label="Quick Info">
+        <div class="rail-card">
+          <div style="color: var(--periwinkle-dark); margin-bottom: 4px;">♥ ♥ ♥</div>
+          <div>B.TECH</div>
+          <div style="color: var(--ink-slate);">2026</div>
+        </div>
+        <div class="rail-socials">
+          <a href="https://github.com/Prakharpachauri" target="_blank" rel="noopener" title="GitHub">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+            </svg>
+          </a>
+          <a href="mailto:prakharpachauri2003@gmail.com" title="Email">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="1" y="3" width="14" height="10"/>
+              <path d="M1 4L8 9L15 4"/>
+            </svg>
+          </a>
+          <a href="#contact" title="Say Hello">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M8 1L10 6L15 8L10 10L8 15L6 10L1 8L6 6L8 1Z"/>
+            </svg>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Center Hero Typography -->
+      <div class="hero-copy">
+        <div class="pixel-pill" style="margin-bottom: 14px;">✦ AGRA, INDIA • FULL-STACK ENGINEER</div>
+        <h1>
+          I BUILD<br />
+          DIGITAL<br />
+          SYSTEMS <span style="color: var(--periwinkle);">♥</span>
+        </h1>
+        <p>
+          Hi, I'm <strong>Prakhar Pachauri</strong> — a Computer Science student at GLA University crafting full-stack web apps end-to-end with <strong>React, Tailwind CSS, Spring Boot REST APIs</strong>, and <strong>SQL</strong>.
+        </p>
+        <div class="hero-actions">
+          <a href="#work" class="pixel-btn primary">VIEW WORK &gt;</a>
+          <a href="#contact" class="pixel-btn">GET IN TOUCH ✉</a>
+        </div>
+      </div>
+
+      <!-- Right Pixel Illustration Scene (Flower + Retro Monitor + Cat) -->
+      <div class="hero-art">
+        <div class="status-widget">
+          <div>GOOD CODE LOADING...</div>
+          <div class="loading-bar">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span class="empty"></span><span class="empty"></span>
+          </div>
+        </div>
+
+        <!-- Custom Pixel Art SVG Scene -->
+        <svg width="100%" height="250" viewBox="0 0 340 230" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width: 340px;">
+          <!-- Sparkles -->
+          <path d="M45 35H49V39H53V43H49V47H45V43H41V39H45V35Z" fill="#7c98c2"/>
+          <path d="M295 22H298V25H301V28H298V31H295V28H292V25H295V22Z" fill="#1d2d44"/>
+
+          <!-- Giant Periwinkle Pixel Flower -->
+          <rect x="115" y="95" width="8" height="125" fill="#3e526d"/>
+          <rect x="95" y="145" width="20" height="10" fill="#54719e"/>
+          <rect x="123" y="130" width="22" height="10" fill="#54719e"/>
+          <!-- Petals -->
+          <rect x="85" y="25" width="68" height="68" fill="#9fb7dc" stroke="#1d2d44" stroke-width="4"/>
+          <rect x="70" y="40" width="98" height="38" fill="#b6c8e4" stroke="#1d2d44" stroke-width="4"/>
+          <rect x="100" y="12" width="38" height="94" fill="#b6c8e4" stroke="#1d2d44" stroke-width="4"/>
+          <rect x="105" y="45" width="28" height="28" fill="#1d2d44"/>
+          <rect x="111" y="51" width="8" height="8" fill="#f6f4ef"/>
+
+          <!-- Retro Smiling Monitor on Right -->
+          <rect x="205" y="110" width="96" height="76" fill="#dfe7f2" stroke="#1d2d44" stroke-width="4"/>
+          <rect x="217" y="122" width="72" height="48" fill="#1d2d44"/>
+          <!-- Cute Happy Face -->
+          <rect x="233" y="136" width="6" height="6" fill="#b6c8e4"/>
+          <rect x="267" y="136" width="6" height="6" fill="#b6c8e4"/>
+          <path d="M243 150H263V154H243V150Z" fill="#b6c8e4"/>
+          <rect x="239" y="146" width="4" height="4" fill="#b6c8e4"/>
+          <rect x="263" y="146" width="4" height="4" fill="#b6c8e4"/>
+          <!-- Monitor Stand & Keyboard -->
+          <rect x="237" y="186" width="32" height="12" fill="#7c98c2" stroke="#1d2d44" stroke-width="4"/>
+          <rect x="195" y="198" width="116" height="22" fill="#ffffff" stroke="#1d2d44" stroke-width="4"/>
+          <rect x="207" y="206" width="54" height="6" fill="#7c98c2"/>
+          <rect x="273" y="206" width="24" height="6" fill="#1d2d44"/>
+
+          <!-- Little Pixel Cat on Left -->
+          <rect x="28" y="176" width="36" height="44" fill="#ffffff" stroke="#1d2d44" stroke-width="4"/>
+          <rect x="28" y="168" width="10" height="10" fill="#ffffff" stroke="#1d2d44" stroke-width="4"/>
+          <rect x="54" y="168" width="10" height="10" fill="#ffffff" stroke="#1d2d44" stroke-width="4"/>
+          <rect x="36" y="186" width="5" height="5" fill="#1d2d44"/>
+          <rect x="51" y="186" width="5" height="5" fill="#1d2d44"/>
+          <rect x="44" y="192" width="4" height="4" fill="#7c98c2"/>
+          <rect x="16" y="196" width="12" height="8" fill="#dfe7f2" stroke="#1d2d44" stroke-width="4"/>
+
+          <!-- Ground Line -->
+          <line x1="0" y1="220" x2="340" y2="220" stroke="#1d2d44" stroke-width="4"/>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <!-- Retro Audio / Status Ticker Strip -->
+  <div class="ticker-bar">
+    <div class="ticker-inner">
+      <div class="cassette-badge">
+        <span>📼</span>
+        <span>NOW BUILDING: REACT + SPRING BOOT + SQL APPS</span>
+      </div>
+      <div>148+ OPEN-SOURCE SCRIPTS &amp; PROGRAMS • THANKS FOR VISITING! →</div>
+    </div>
+  </div>
+
+  <!-- Section 1: About & Engineering Pillars -->
+  <section id="about" class="container block">
+    <div class="about-split">
+      <div>
+        <span class="pixel-pill">✦ WHAT I DO</span>
+        <h2 class="section-title">I TURN IDEAS INTO RELIABLE SOFTWARE</h2>
+        <p style="font-size: 0.85rem; color: var(--ink-slate); margin: 14px 0 20px;">
+          Combining strong fundamentals in Java, Data Structures &amp; Algorithms, and SQL with clean, responsive front-end craftsmanship.
+        </p>
+        <a href="https://github.com/Prakharpachauri" target="_blank" rel="noopener" class="pixel-btn">GITHUB PROFILE →</a>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-icon-box">
+            <span class="font-pixel" style="font-size: 1.4rem;">⚛</span>
+          </div>
+          <h3>CLEAN UI</h3>
+          <p>Responsive React &amp; Tailwind interfaces with custom design systems.</p>
+          <span style="color: var(--periwinkle);">♥</span>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon-box">
+            <span class="font-pixel" style="font-size: 1.4rem;">☕</span>
+          </div>
+          <h3>SOLID APIS</h3>
+          <p>RESTful Spring Boot backends built with clean OOP architecture.</p>
+          <span style="color: var(--periwinkle);">♥</span>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon-box">
+            <span class="font-pixel" style="font-size: 1.4rem;">🗄</span>
+          </div>
+          <h3>DATA &amp; SQL</h3>
+          <p>Normalized schemas &amp; CRUD engines in MySQL and SQL Server.</p>
+          <span style="color: var(--periwinkle);">♥</span>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon-box">
+            <span class="font-pixel" style="font-size: 1.4rem;">⚙</span>
+          </div>
+          <h3>DSA &amp; CORE</h3>
+          <p>70 C programs &amp; 78 Python scripts verified, tested, and documented.</p>
+          <span style="color: var(--periwinkle);">♥</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Tech Stack (Window Frame Style) -->
+  <section id="skills" class="container block">
+    <div class="window-bar">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span class="pixel-pill">🛠️ TECH STACK</span>
+        <span class="font-pixel" style="font-size: 0.75rem; color: var(--ink-slate);">SYSTEM_TOOLKIT.EXE</span>
+      </div>
+      <div class="window-controls">
+        <span class="win-btn">_</span>
+        <span class="win-btn">□</span>
+        <span class="win-btn">×</span>
+      </div>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div>
+          <h3>LANGUAGES</h3>
+          <p style="font-size: 0.76rem; color: var(--ink-slate); margin-bottom: 10px;">Core programming &amp; query languages.</p>
+        </div>
+        <div class="tag-wrap">
+          <span class="mini-tag">JAVA</span>
+          <span class="mini-tag">PYTHON</span>
+          <span class="mini-tag">C</span>
+          <span class="mini-tag">JAVASCRIPT</span>
+          <span class="mini-tag">SQL</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div>
+          <h3>FRONTEND</h3>
+          <p style="font-size: 0.76rem; color: var(--ink-slate); margin-bottom: 10px;">Modern component &amp; styling frameworks.</p>
+        </div>
+        <div class="tag-wrap">
+          <span class="mini-tag">REACT</span>
+          <span class="mini-tag">VITE</span>
+          <span class="mini-tag">TAILWIND CSS</span>
+          <span class="mini-tag">HTML5</span>
+          <span class="mini-tag">CSS3</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div>
+          <h3>BACKEND &amp; DB</h3>
+          <p style="font-size: 0.76rem; color: var(--ink-slate); margin-bottom: 10px;">Server-side runtimes &amp; relational databases.</p>
+        </div>
+        <div class="tag-wrap">
+          <span class="mini-tag">SPRING BOOT</span>
+          <span class="mini-tag">REST API</span>
+          <span class="mini-tag">MYSQL</span>
+          <span class="mini-tag">SQL SERVER</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div>
+          <h3>TOOLS &amp; CS</h3>
+          <p style="font-size: 0.76rem; color: var(--ink-slate); margin-bottom: 10px;">Version control, build tools &amp; foundations.</p>
+        </div>
+        <div class="tag-wrap">
+          <span class="mini-tag">GIT &amp; GITHUB</span>
+          <span class="mini-tag">MAVEN</span>
+          <span class="mini-tag">NPM</span>
+          <span class="mini-tag">DSA</span>
+          <span class="mini-tag">OOP</span>
+          <span class="mini-tag">BATCH</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Selected Work -->
+  <section id="work" class="container block">
+    <div class="section-header-row">
+      <div>
+        <span class="pixel-pill">★ OUR WORK</span>
+        <h2 class="section-title">SELECTED PROJECTS</h2>
+      </div>
+      <a href="https://github.com/Prakharpachauri?tab=repositories" target="_blank" rel="noopener" class="pixel-btn">VIEW ALL REPOS →</a>
+    </div>
+
+    <div class="projects-grid">
+      <!-- Project 1 -->
+      <article class="project-card">
+        <div>
+          <div class="project-screen day">
+            <div class="pixel-box-sm" style="padding: 6px 14px; font-family: 'Silkscreen', cursive; font-size: 0.78rem; margin-bottom: 10px;">
+              POLAROID STORE
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <div class="pixel-box-sm" style="width: 44px; height: 48px; background: #7c98c2;"></div>
+              <div class="pixel-box-sm" style="width: 44px; height: 48px; background: #ffffff;"></div>
+              <div class="pixel-box-sm" style="width: 44px; height: 48px; background: #b6c8e4;"></div>
+            </div>
+          </div>
+          <div class="project-meta-row" style="margin-top: 12px;">
+            <div>
+              <h3>POLAROID E-COMMERCE</h3>
+              <div class="project-sub">FULL-STACK STOREFRONT</div>
+            </div>
+            <span>♡</span>
+          </div>
+          <p class="project-desc">
+            Electronics storefront with bento-grid UI, React Router, Context cart, Spring Boot REST API offline fallback, and a one-click Windows dependency installer.
+          </p>
+        </div>
+        <div class="tag-wrap">
+          <span class="mini-tag">REACT</span>
+          <span class="mini-tag">TAILWIND</span>
+          <span class="mini-tag">SPRING BOOT</span>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project-card">
+        <div>
+          <div class="project-screen night">
+            <div style="font-family: 'Silkscreen', cursive; font-size: 0.85rem; text-align: center; letter-spacing: 0.05em;">
+              ★ CINE-MATCH ★<br />
+              <span style="font-size: 0.65rem; color: #b6c8e4;">COSINE SIMILARITY ENGINE</span>
+            </div>
+            <div style="margin-top: 12px; width: 75%; height: 8px; background: #7c98c2; border: 1px solid #fff;"></div>
+          </div>
+          <div class="project-meta-row" style="margin-top: 12px;">
+            <div>
+              <h3>MOVIE RECOMMENDER</h3>
+              <div class="project-sub">PYTHON AI &amp; TMDB API</div>
+            </div>
+            <span>♡</span>
+          </div>
+          <p class="project-desc">
+            Content-based movie recommendation system built with Python, CountVectorizer, and cosine similarity with live movie posters fetched from TMDB API.
+          </p>
+        </div>
+        <div class="tag-wrap">
+          <span class="mini-tag">PYTHON</span>
+          <span class="mini-tag">ML</span>
+          <span class="mini-tag">TMDB API</span>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project-card">
+        <div>
+          <div class="project-screen mint">
+            <div class="pixel-box-sm" style="padding: 8px 14px; text-align: center;">
+              <div class="font-pixel" style="font-size: 0.78rem;">VAULT SQL</div>
+              <div style="font-size: 0.68rem; color: var(--ink-slate);">SECURE LEDGER</div>
+            </div>
+          </div>
+          <div class="project-meta-row" style="margin-top: 12px;">
+            <div>
+              <h3>ONLINE BANKING &amp; SMS</h3>
+              <div class="project-sub">RELATIONAL DB SYSTEMS</div>
+            </div>
+            <span>♡</span>
+          </div>
+          <p class="project-desc">
+            Normalized SQL banking workflow (deposits, transfers, auth, ledger history) alongside a MySQL-backed Student Management desktop CRUD system.
+          </p>
+        </div>
+        <div class="tag-wrap">
+          <span class="mini-tag">MYSQL</span>
+          <span class="mini-tag">SQL</span>
+          <span class="mini-tag">JAVA / CRUD</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Section 4: Experience, Education & Open Source Logs -->
+  <section id="journey" class="container block">
+    <div style="margin-bottom: 22px;">
+      <span class="pixel-pill">💬 MILESTONE LOGS</span>
+      <h2 class="section-title">EXPERIENCE &amp; EDUCATION</h2>
+    </div>
+
+    <div class="logs-grid">
+      <div class="log-card">
+        <p style="font-size: 0.8rem; color: var(--ink-slate);">
+          "Developed a responsive e-commerce storefront showcasing and selling ADRDE products. Built intuitive navigation, product listings, and responsive layouts with HTML, CSS &amp; JS."
+        </p>
+        <div>
+          <div class="log-header">
+            <div class="avatar-pixel font-pixel">💼</div>
+            <div>
+              <div class="font-pixel" style="font-size: 0.78rem;">SOFTWARE ENG. INTERN</div>
+              <div style="font-size: 0.7rem; color: var(--periwinkle-dark);">ADRDE, AGRA • JUN–JUL 2024</div>
+            </div>
+          </div>
+          <div style="margin-top: 10px; color: var(--periwinkle-dark); font-size: 0.8rem;">♥ ♥ ♥ ♥</div>
+        </div>
+      </div>
+
+      <div class="log-card">
+        <p style="font-size: 0.8rem; color: var(--ink-slate);">
+          "Pursuing Bachelor of Technology in Computer Science (2022–2026) with a focus on Data Structures, Object-Oriented Programming, Database Design, and full-stack engineering."
+        </p>
+        <div>
+          <div class="log-header">
+            <div class="avatar-pixel font-pixel">🎓</div>
+            <div>
+              <div class="font-pixel" style="font-size: 0.78rem;">B.TECH IN CSE</div>
+              <div style="font-size: 0.7rem; color: var(--periwinkle-dark);">GLA UNIVERSITY, MATHURA</div>
+            </div>
+          </div>
+          <div style="margin-top: 10px; color: var(--periwinkle-dark); font-size: 0.8rem;">♥ ♥ ♥ ♥</div>
+        </div>
+      </div>
+
+      <div class="log-card">
+        <p style="font-size: 0.8rem; color: var(--ink-slate);">
+          "Published 70 C programs (compiled cleanly with -Wall -Wextra -pedantic) and 78 Python scripts across 11 topic folders with full documentation and smoke tests."
+        </p>
+        <div>
+          <div class="log-header">
+            <div class="avatar-pixel font-pixel">📚</div>
+            <div>
+              <div class="font-pixel" style="font-size: 0.78rem;">OPEN-SOURCE REPOS</div>
+              <div style="font-size: 0.7rem; color: var(--periwinkle-dark);">148 VERIFIED PROGRAMS</div>
+            </div>
+          </div>
+          <div style="margin-top: 10px; color: var(--periwinkle-dark); font-size: 0.8rem;">♥ ♥ ♥ ♥</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Contact Banner & Interactive Mail Form -->
+  <section id="contact" class="contact-banner">
+    <div class="contact-inner">
+      <div>
+        <div class="pixel-pill" style="background: #ffffff; margin-bottom: 14px;">📬 INBOX OPEN</div>
+        <h2 class="section-title" style="margin-top: 0;">LET'S BUILD SOMETHING GREAT TOGETHER</h2>
+        <p style="font-size: 0.86rem; color: var(--ink-slate); margin: 14px 0 18px;">
+          Looking for a Software Engineering Intern or full-stack developer? Drop a message in the pixel mailbox or reach out directly via email or GitHub.
+        </p>
+
+        <!-- Pixel Mailbox Illustration -->
+        <div class="pixel-box-sm" style="padding: 14px; display: inline-flex; align-items: center; gap: 14px; background: var(--bg-cream);">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="4" width="16" height="10" fill="#7c98c2" stroke="#1d2d44" stroke-width="2"/>
+            <rect x="14" y="2" width="4" height="5" fill="#1d2d44"/>
+            <rect x="10" y="14" width="4" height="8" fill="#54719e" stroke="#1d2d44" stroke-width="2"/>
+            <rect x="7" y="7" width="6" height="4" fill="#ffffff"/>
+          </svg>
+          <div>
+            <div class="font-pixel" style="font-size: 0.72rem;">DIRECT DISPATCH</div>
+            <div style="font-size: 0.75rem; color: var(--ink-slate);">prakharpachauri2003@gmail.com</div>
+            <div style="font-size: 0.75rem; color: var(--ink-slate);">+91-7983974256 • Agra, IN</div>
+          </div>
+        </div>
+
+        <div class="contact-links-row">
+          <a href="mailto:prakharpachauri2003@gmail.com" class="pixel-btn">EMAIL ME ✉</a>
+          <a href="https://github.com/Prakharpachauri" target="_blank" rel="noopener" class="pixel-btn">GITHUB ↗</a>
+          <button type="button" class="pixel-btn" onclick="copyEmail()">COPY EMAIL 📋</button>
+        </div>
+      </div>
+
+      <!-- Interactive Contact Form -->
+      <div class="contact-form-box">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 2px solid var(--border-pixel); padding-bottom: 8px;">
+          <span class="font-pixel" style="font-size: 0.82rem;">SEND_MESSAGE.EXE</span>
+          <span class="font-pixel" style="font-size: 0.72rem; color: var(--periwinkle-dark);">● ONLINE</span>
+        </div>
+        <form id="contactForm" onsubmit="handleContactSubmit(event)">
+          <div class="form-group">
+            <label for="senderName">YOUR NAME</label>
+            <input type="text" id="senderName" name="name" placeholder="e.g. Ananya Sharma" required />
+          </div>
+          <div class="form-group">
+            <label for="senderEmail">YOUR EMAIL</label>
+            <input type="email" id="senderEmail" name="email" placeholder="you@company.com" required />
+          </div>
+          <div class="form-group">
+            <label for="senderMessage">PROJECT OR ROLE DETAILS</label>
+            <textarea id="senderMessage" name="message" rows="4" placeholder="Hi Prakhar, we'd love to chat about an SDE role..." required></textarea>
+          </div>
+          <button type="submit" class="pixel-btn primary" style="width: 100%;">TRANSMIT MESSAGE ✉</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="font-pixel" style="font-size: 0.76rem;">
+        ♥ PRAKHAR PACHAURI • © 2026
+      </div>
+      <div style="color: var(--ink-slate);">
+        Crafted with pixel precision • <a href="#top" style="color: var(--ink-navy); font-weight: 700;">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast"></div>
+
+  <script>
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3200);
+    }
+
+    function copyEmail() {
+      navigator.clipboard.writeText('prakharpachauri2003@gmail.com').then(() => {
+        showToast('✓ COPIED: prakharpachauri2003@gmail.com');
+      }).catch(() => {
+        showToast('EMAIL: prakharpachauri2003@gmail.com');
+      });
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}
+Email: ${email}
+
+${message}`);
+      showToast('✉ OPENING MAIL CLIENT...');
+      window.location.href = `mailto:prakharpachauri2003@gmail.com?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
